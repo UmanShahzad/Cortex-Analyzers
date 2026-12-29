@@ -12,7 +12,7 @@ USER_AGENT = "cortex-analyzers-vpndetection/1.0"
 # only on a caller's first lookups; a free key keeps it, and the rest need a paid key.
 DETECTIONS = (
     ("vpn", "VPN", "suspicious"),
-    ("relay", "Relay", "suspicious"),
+    ("relay", "Relay", "info"),
     ("tor", "Tor", "suspicious"),
     ("resproxy", "ResidentialProxy", "suspicious"),
     ("dcproxy", "DatacenterProxy", "suspicious"),
@@ -62,6 +62,8 @@ class VPNDetectionAnalyzer(Analyzer):
         if not taxonomies:
             value = "None (partial)" if raw.get("partial") else "None"
             taxonomies.append(self.build_taxonomy("info", "VPNDetection", "Detection", value))
+        elif raw.get("partial"):
+            taxonomies.append(self.build_taxonomy("info", "VPNDetection", "Detection", "Partial"))
         return {"taxonomies": taxonomies}
 
     def run(self):
